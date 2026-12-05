@@ -205,9 +205,9 @@ with tab1:
         y = [y0, y0, y0+dy, y0+dy, y0, y0, y0+dy, y0+dy]
         z = [z0, z0, z0, z0, z0+dz, z0+dz, z0+dz, z0+dz]
         
-        i = [0, 0, 4, 4, 0, 0, 2, 2, 0, 0, 1, 1]
-        j = [1, 2, 5, 6, 1, 5, 3, 7, 3, 7, 2, 6]
-        k = [2, 3, 6, 7, 5, 4, 7, 6, 7, 4, 6, 5]
+        i = [7, 0, 0, 0, 4, 4, 6, 6, 4, 0, 3, 2]
+        j = [3, 4, 1, 2, 5, 6, 5, 2, 0, 1, 6, 3]
+        k = [0, 7, 2, 3, 6, 7, 1, 1, 5, 5, 7, 6]
         
         fig.add_trace(go.Mesh3d(
             x=x, y=y, z=z, i=i, j=j, k=k,
@@ -239,11 +239,11 @@ with tab1:
 
     # Exits S1, S2, S3
     fig3d.add_trace(go.Scatter3d(x=[30], y=[10], z=[0], mode='markers+text', marker=dict(size=10, color='#10B981'), text=["Sortie S1"], textposition="top center", name="Sortie S1 (Est)"))
-    fig3d.add_trace(go.Scatter3d(x=[32.5], y=[55], z=[0], mode='markers+text', marker=dict(size=10, color='#10B981'), text=["Sortie S3"], textposition="top center", name="Sortie S3 (Nord)"))
+    fig3d.add_trace(go.Scatter3d(x=[32.5], y=[45], z=[0], mode='markers+text', marker=dict(size=10, color='#10B981'), text=["Sortie S3"], textposition="top center", name="Sortie S3 (Nord)"))
 
     if "Scénario 2" in scenario:
         fig3d.add_trace(go.Scatter3d(x=[62.5], y=[0], z=[0], mode='markers+text', marker=dict(size=14, color='#EF4444', symbol='x'), text=["⚠️ S2 BLOQUÉE"], textposition="top center", name="Sortie S2 (Bloquée)"))
-        fig3d.add_trace(go.Scatter3d(x=[62.5, 45, 30], y=[0, 5, 10], z=[0, 0, 0], mode='lines', line=dict(color='#F59E0B', width=8, dash='dash'), name="Dérivation de Flux Vers S1"))
+        fig3d.add_trace(go.Scatter3d(x=[62.5, 45, 30], y=[0, 10, 10], z=[0, 0, 0], mode='lines', line=dict(color='#F59E0B', width=8, dash='dash'), name="Dérivation de Flux Vers S1"))
     else:
         fig3d.add_trace(go.Scatter3d(x=[62.5], y=[0], z=[0], mode='markers+text', marker=dict(size=10, color='#10B981'), text=["Sortie S2"], textposition="top center", name="Sortie S2 (Sud)"))
 
@@ -256,9 +256,9 @@ with tab1:
     # Layout 3D Bleu Nuit Ultra Clair & Lisible
     fig3d.update_layout(
         scene=dict(
-            xaxis=dict(title='X (Mètres)', backgroundcolor="#0B132B", gridcolor="#334155", titlefont=dict(color="#38BDF8"), tickfont=dict(color="#E2E8F0")),
-            yaxis=dict(title='Y (Mètres)', backgroundcolor="#0B132B", gridcolor="#334155", titlefont=dict(color="#38BDF8"), tickfont=dict(color="#E2E8F0")),
-            zaxis=dict(title='Hauteur (Z)', backgroundcolor="#0B132B", gridcolor="#334155", titlefont=dict(color="#38BDF8"), tickfont=dict(color="#E2E8F0")),
+            xaxis=dict(title=dict(text='X (Mètres)', font=dict(color="#38BDF8")), backgroundcolor="#0B132B", gridcolor="#334155", tickfont=dict(color="#E2E8F0")),
+            yaxis=dict(title=dict(text='Y (Mètres)', font=dict(color="#38BDF8")), backgroundcolor="#0B132B", gridcolor="#334155", tickfont=dict(color="#E2E8F0")),
+            zaxis=dict(title=dict(text='Hauteur (Z)', font=dict(color="#38BDF8")), backgroundcolor="#0B132B", gridcolor="#334155", tickfont=dict(color="#E2E8F0")),
             camera=dict(eye=dict(x=1.4, y=-1.4, z=1.1))
         ),
         paper_bgcolor="#0F172A",
@@ -286,7 +286,7 @@ with tab2:
             xaxis=dict(gridcolor="#334155", titlefont=dict(color="#F8FAFC"), tickfont=dict(color="#E2E8F0")),
             yaxis=dict(gridcolor="#334155", titlefont=dict(color="#F8FAFC"), tickfont=dict(color="#E2E8F0"))
         )
-        st.plotly_chart(fig_hist, use_container_width=True)
+        st.pyplot_chart if False else st.plotly_chart(fig_hist, use_container_width=True)
         
     with col_g2:
         st.subheader("📉 Fonction de Distribution Cumulée (CDF)")
