@@ -198,7 +198,6 @@ tab1, tab2, tab3 = st.tabs(["🏛️ Jumeau Numérique 3D du Complexe", "📊 An
 with tab1:
     st.subheader("🌐 Jumeau Numérique 3D du Complexe de 3 Bâtiments")
     
-    # Construction du Graphe 3D Plotly Haute Définition
     fig3d = go.Figure()
     
     def add_cuboid(fig, x0, y0, z0, dx, dy, dz, name, color):
@@ -206,9 +205,9 @@ with tab1:
         y = [y0, y0, y0+dy, y0+dy, y0, y0, y0+dy, y0+dy]
         z = [z0, z0, z0, z0, z0+dz, z0+dz, z0+dz, z0+dz]
         
-        i = [0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1]
-        j = [1, 2, 3, 5, 6, 7, 5, 6, 7, 4, 4, 5]
-        k = [2, 3, 0, 6, 7, 4, 6, 7, 4, 5, 1, 2]
+        i = [0, 0, 4, 4, 0, 0, 2, 2, 0, 0, 1, 1]
+        j = [1, 2, 5, 6, 1, 5, 3, 7, 3, 7, 2, 6]
+        k = [2, 3, 6, 7, 5, 4, 7, 6, 7, 4, 6, 5]
         
         fig.add_trace(go.Mesh3d(
             x=x, y=y, z=z, i=i, j=j, k=k,
@@ -240,11 +239,11 @@ with tab1:
 
     # Exits S1, S2, S3
     fig3d.add_trace(go.Scatter3d(x=[30], y=[10], z=[0], mode='markers+text', marker=dict(size=10, color='#10B981'), text=["Sortie S1"], textposition="top center", name="Sortie S1 (Est)"))
-    fig3d.add_trace(go.Scatter3d(x=[32.5], y=[35], z=[0], mode='markers+text', marker=dict(size=10, color='#10B981'), text=["Sortie S3"], textposition="top center", name="Sortie S3 (Nord)"))
+    fig3d.add_trace(go.Scatter3d(x=[32.5], y=[55], z=[0], mode='markers+text', marker=dict(size=10, color='#10B981'), text=["Sortie S3"], textposition="top center", name="Sortie S3 (Nord)"))
 
     if "Scénario 2" in scenario:
         fig3d.add_trace(go.Scatter3d(x=[62.5], y=[0], z=[0], mode='markers+text', marker=dict(size=14, color='#EF4444', symbol='x'), text=["⚠️ S2 BLOQUÉE"], textposition="top center", name="Sortie S2 (Bloquée)"))
-        fig3d.add_trace(go.Scatter3d(x=[62.5, 45, 30], y=[0, 0, 10], z=[0, 0, 0], mode='lines', line=dict(color='#F59E0B', width=8, dash='dash'), name="Dérivation de Flux Vers S1"))
+        fig3d.add_trace(go.Scatter3d(x=[62.5, 45, 30], y=[0, 5, 10], z=[0, 0, 0], mode='lines', line=dict(color='#F59E0B', width=8, dash='dash'), name="Dérivation de Flux Vers S1"))
     else:
         fig3d.add_trace(go.Scatter3d(x=[62.5], y=[0], z=[0], mode='markers+text', marker=dict(size=10, color='#10B981'), text=["Sortie S2"], textposition="top center", name="Sortie S2 (Sud)"))
 
