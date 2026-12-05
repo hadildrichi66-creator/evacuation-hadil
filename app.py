@@ -239,11 +239,11 @@ with tab1:
 
     # Exits S1, S2, S3
     fig3d.add_trace(go.Scatter3d(x=[30], y=[10], z=[0], mode='markers+text', marker=dict(size=10, color='#10B981'), text=["Sortie S1"], textposition="top center", name="Sortie S1 (Est)"))
-    fig3d.add_trace(go.Scatter3d(x=[32.5], y=[45], z=[0], mode='markers+text', marker=dict(size=10, color='#10B981'), text=["Sortie S3"], textposition="top center", name="Sortie S3 (Nord)"))
+    fig3d.add_trace(go.Scatter3d(x=[32.5], y=[35], z=[0], mode='markers+text', marker=dict(size=10, color='#10B981'), text=["Sortie S3"], textposition="top center", name="Sortie S3 (Nord)"))
 
     if "Scénario 2" in scenario:
         fig3d.add_trace(go.Scatter3d(x=[62.5], y=[0], z=[0], mode='markers+text', marker=dict(size=14, color='#EF4444', symbol='x'), text=["⚠️ S2 BLOQUÉE"], textposition="top center", name="Sortie S2 (Bloquée)"))
-        fig3d.add_trace(go.Scatter3d(x=[62.5, 45, 30], y=[0, 10, 10], z=[0, 0, 0], mode='lines', line=dict(color='#F59E0B', width=8, dash='dash'), name="Dérivation de Flux Vers S1"))
+        fig3d.add_trace(go.Scatter3d(x=[62.5, 45, 30], y=[0, 0, 10], z=[0, 0, 0], mode='lines', line=dict(color='#F59E0B', width=8, dash='dash'), name="Dérivation de Flux Vers S1"))
     else:
         fig3d.add_trace(go.Scatter3d(x=[62.5], y=[0], z=[0], mode='markers+text', marker=dict(size=10, color='#10B981'), text=["Sortie S2"], textposition="top center", name="Sortie S2 (Sud)"))
 
@@ -283,10 +283,10 @@ with tab2:
         fig_hist.update_layout(
             paper_bgcolor="#0F172A", plot_bgcolor="#1E293B",
             font=dict(color="#F8FAFC"),
-            xaxis=dict(gridcolor="#334155", titlefont=dict(color="#F8FAFC"), tickfont=dict(color="#E2E8F0")),
-            yaxis=dict(gridcolor="#334155", titlefont=dict(color="#F8FAFC"), tickfont=dict(color="#E2E8F0"))
+            xaxis=dict(gridcolor="#334155", title_font=dict(color="#F8FAFC"), tickfont=dict(color="#E2E8F0")),
+            yaxis=dict(gridcolor="#334155", title_font=dict(color="#F8FAFC"), tickfont=dict(color="#E2E8F0"))
         )
-        st.pyplot_chart if False else st.plotly_chart(fig_hist, use_container_width=True)
+        st.plotly_chart(fig_hist, use_container_width=True)
         
     with col_g2:
         st.subheader("📉 Fonction de Distribution Cumulée (CDF)")
@@ -298,8 +298,8 @@ with tab2:
         fig_cdf.update_layout(
             paper_bgcolor="#0F172A", plot_bgcolor="#1E293B",
             font=dict(color="#F8FAFC"),
-            xaxis=dict(gridcolor="#334155", titlefont=dict(color="#F8FAFC"), tickfont=dict(color="#E2E8F0")),
-            yaxis=dict(gridcolor="#334155", titlefont=dict(color="#F8FAFC"), tickfont=dict(color="#E2E8F0"))
+            xaxis=dict(gridcolor="#334155", title_font=dict(color="#F8FAFC"), tickfont=dict(color="#E2E8F0")),
+            yaxis=dict(gridcolor="#334155", title_font=dict(color="#F8FAFC"), tickfont=dict(color="#E2E8F0"))
         )
         st.plotly_chart(fig_cdf, use_container_width=True)
 
