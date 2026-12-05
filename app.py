@@ -12,7 +12,7 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# 2. Design Custom "Bleu Nuit / Indigo Contemporain" (Haute Lisibilité & Contrastes Rétina)
+# 2. Design Custom "Bleu Nuit / Indigo Contemporain" (Textes Blancs & Contrastes Rétina)
 st.markdown("""
 <style>
     /* Fond principal Bleu Nuit Contemporain */
@@ -33,16 +33,16 @@ st.markdown("""
     
     /* Badge discret Nom & Prénom */
     .student-badge {
-        background: rgba(56, 189, 248, 0.12);
-        border: 1px solid rgba(56, 189, 248, 0.35);
-        padding: 5px 15px;
+        background: rgba(56, 189, 248, 0.15);
+        border: 1px solid rgba(56, 189, 248, 0.4);
+        padding: 6px 16px;
         border-radius: 20px;
         color: #38BDF8 !important;
         font-size: 0.85rem;
-        font-weight: 600;
+        font-weight: 700;
         display: inline-block;
         margin-bottom: 0.6rem;
-        box-shadow: 0 0 12px rgba(56, 189, 248, 0.15);
+        box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
     }
     
     .main-title {
@@ -60,7 +60,7 @@ st.markdown("""
     
     /* Cartes Métriques (KPIs) Contraste Parfait */
     .metric-card {
-        background: rgba(30, 41, 59, 0.85);
+        background: rgba(30, 41, 59, 0.9);
         padding: 1.2rem;
         border-radius: 14px;
         border: 1px solid #334155;
@@ -206,9 +206,9 @@ with tab1:
         y = [y0, y0, y0+dy, y0+dy, y0, y0, y0+dy, y0+dy]
         z = [z0, z0, z0, z0, z0+dz, z0+dz, z0+dz, z0+dz]
         
-        i = [0, 0, 4, 4, 0, 0, 1, 1, 2, 2, 3, 3]
-        j = [1, 2, 5, 6, 1, 5, 2, 6, 3, 7, 0, 4]
-        k = [2, 3, 6, 7, 5, 4, 6, 5, 7, 6, 4, 7]
+        i = [0, 0, 0, 1, 2, 3, 4, 5, 6, 7, 0, 1]
+        j = [1, 2, 3, 5, 6, 7, 5, 6, 7, 4, 4, 5]
+        k = [2, 3, 0, 6, 7, 4, 6, 7, 4, 5, 1, 2]
         
         fig.add_trace(go.Mesh3d(
             x=x, y=y, z=z, i=i, j=j, k=k,
@@ -240,13 +240,13 @@ with tab1:
 
     # Exits S1, S2, S3
     fig3d.add_trace(go.Scatter3d(x=[30], y=[10], z=[0], mode='markers+text', marker=dict(size=10, color='#10B981'), text=["Sortie S1"], textposition="top center", name="Sortie S1 (Est)"))
-    fig3d.add_trace(go.Scatter3d(x=[32.5], y=[45], z=[0], mode='markers+text', marker=dict(size=10, color='#10B981'), text=["Sortie S3"], textposition="top center", name="Sortie S3 (Nord)"))
+    fig3d.add_trace(go.Scatter3d(x=[32.5], y=[35], z=[0], mode='markers+text', marker=dict(size=10, color='#10B981'), text=["Sortie S3"], textposition="top center", name="Sortie S3 (Nord)"))
 
     if "Scénario 2" in scenario:
-        fig3d.add_trace(go.Scatter3d(x=[45], y=[10], z=[0], mode='markers+text', marker=dict(size=14, color='#EF4444', symbol='x'), text=["⚠️ S2 BLOQUÉE"], textposition="top center", name="Sortie S2 (Bloquée)"))
-        fig3d.add_trace(go.Scatter3d(x=[45, 38, 30], y=[10, 22, 10], z=[0, 0, 0], mode='lines', line=dict(color='#F59E0B', width=8, dash='dash'), name="Dérivation de Flux Vers S1"))
+        fig3d.add_trace(go.Scatter3d(x=[62.5], y=[0], z=[0], mode='markers+text', marker=dict(size=14, color='#EF4444', symbol='x'), text=["⚠️ S2 BLOQUÉE"], textposition="top center", name="Sortie S2 (Bloquée)"))
+        fig3d.add_trace(go.Scatter3d(x=[62.5, 45, 30], y=[0, 0, 10], z=[0, 0, 0], mode='lines', line=dict(color='#F59E0B', width=8, dash='dash'), name="Dérivation de Flux Vers S1"))
     else:
-        fig3d.add_trace(go.Scatter3d(x=[45], y=[10], z=[0], mode='markers+text', marker=dict(size=10, color='#10B981'), text=["Sortie S2"], textposition="top center", name="Sortie S2 (Sud)"))
+        fig3d.add_trace(go.Scatter3d(x=[62.5], y=[0], z=[0], mode='markers+text', marker=dict(size=10, color='#10B981'), text=["Sortie S2"], textposition="top center", name="Sortie S2 (Sud)"))
 
     if "Scénario 3" in scenario:
         cx = np.random.uniform(33, 42, 50)
